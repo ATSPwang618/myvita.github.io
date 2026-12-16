@@ -2,23 +2,15 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   const t = key => window.siteI18n?.t(key) ?? key;
-  const filters = [...document.querySelectorAll('[data-filter]')];
-  const plates = [...document.querySelectorAll('.plate')];
+  const plates = [...document.querySelectorAll('[data-lightbox]')];
   const box = $('.lightbox');
   const large = box.querySelector('img');
-  let visible = plates, active = 0, opener;
-  for (const filter of filters) filter.addEventListener('click', () => {
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item === filter)));
-    visible = plates.filter(plate => {
-      plate.hidden = !['all', plate.dataset.category].includes(filter.dataset.filter);
-      return !plate.hidden;
-    });
-  });
+  let visible = [], active = 0, opener;
   function show(index) {
     active = (index + visible.length) % visible.length;
     const plate = visible[active];
     large.src = plate.href;
-    large.alt = plate.querySelector('img').alt;
+    large.alt = plate.querySelector('.plate-title').textContent.trim();
     $('.lightbox-caption').textContent = plate.querySelector('.plate-title').textContent;
     $('.lightbox-count').textContent = (active + 1) + ' / ' + visible.length;
   }
@@ -26,6 +18,7 @@
     if (!box.showModal || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     opener = plate;
+    visible = plates.filter(item => item.dataset.lightbox === plate.dataset.lightbox);
     show(visible.indexOf(plate));
     box.showModal();
   });

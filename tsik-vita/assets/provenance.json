@@ -96,71 +96,11 @@
     ]
   },
   {
-    "file": "ciel.webp",
-    "source": {
-      "archive": "w_allpac",
-      "entry": "SIE_A_00_01_N04_04_04.NXGZ",
-      "sector": 700278
-    },
-    "size": [
-      212,
-      1024
-    ]
-  },
-  {
-    "file": "akiha.webp",
-    "source": {
-      "archive": "w_allpac",
-      "entry": "AKI_A_20_02_N01_30_30.NXGZ",
-      "sector": 243304
-    },
-    "size": [
-      242,
-      1024
-    ]
-  },
-  {
-    "file": "hisui.webp",
-    "source": {
-      "archive": "w_allpac",
-      "entry": "HIS_A_20_00_N00_01_01.NXGZ",
-      "sector": 314881
-    },
-    "size": [
-      358,
-      1024
-    ]
-  },
-  {
-    "file": "kohaku.webp",
-    "source": {
-      "archive": "w_allpac",
-      "entry": "KOH_A_00_30_N01_07_07.NXGZ",
-      "sector": 676525
-    },
-    "size": [
-      239,
-      1024
-    ]
-  },
-  {
     "file": "mansion.webp",
     "source": {
       "archive": "w_allpaccg",
       "entry": "IMG3026.JPG",
       "sector": 3353
-    },
-    "size": [
-      896,
-      504
-    ]
-  },
-  {
-    "file": "drawing-room.webp",
-    "source": {
-      "archive": "w_allpaccg",
-      "entry": "IMG3034.JPG",
-      "sector": 4641
     },
     "size": [
       896,
