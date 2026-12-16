@@ -15,7 +15,7 @@ window.siteTranslations = {
   "暂停音乐": "Pause music",
   "音乐加载中": "Loading music",
   "重试音乐": "Retry music",
-  "自动播放未开启，点此播放。": "Autoplay is blocked. Select Play music to start.",
+  "浏览器拦截了自动播放，点一下页面即可开启音乐。": "Autoplay is blocked. Click or tap the page to start the music.",
   "音乐暂时无法播放，请重试。": "Music could not play. Please try again.",
   "月姬 R · PS Vita 移植": "TSUKIHIME - PS Vita Port",
   "跳到正文": "Skip to content",
