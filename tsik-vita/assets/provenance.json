@@ -1,0 +1,235 @@
+[
+  {
+    "file": "city-night.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG0253.NXGZ",
+      "sector": 43634
+    },
+    "size": [
+      1259,
+      823
+    ]
+  },
+  {
+    "file": "street.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG0250.JPG",
+      "sector": 43008
+    },
+    "size": [
+      1211,
+      856
+    ]
+  },
+  {
+    "file": "rooftop.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG0400.NXGZ",
+      "sector": 68068
+    },
+    "size": [
+      1357,
+      763
+    ]
+  },
+  {
+    "file": "moon.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG1552.JPG",
+      "sector": 178502
+    },
+    "size": [
+      737,
+      443
+    ]
+  },
+  {
+    "file": "sunset.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG1005.NXGZ",
+      "sector": 133366
+    },
+    "size": [
+      1527,
+      678
+    ]
+  },
+  {
+    "file": "night-encounter.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG1300.NXGZ",
+      "sector": 160889
+    },
+    "size": [
+      1279,
+      810
+    ]
+  },
+  {
+    "file": "blue-glass.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG1010.JPG",
+      "sector": 134221
+    },
+    "size": [
+      1313,
+      789
+    ]
+  },
+  {
+    "file": "arcu.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "ARU_A_00_01_N00_06_06.NXGZ",
+      "sector": 253668
+    },
+    "size": [
+      291,
+      1024
+    ]
+  },
+  {
+    "file": "ciel.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "SIE_A_00_01_N04_04_04.NXGZ",
+      "sector": 700278
+    },
+    "size": [
+      212,
+      1024
+    ]
+  },
+  {
+    "file": "akiha.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "AKI_A_20_02_N01_30_30.NXGZ",
+      "sector": 243304
+    },
+    "size": [
+      242,
+      1024
+    ]
+  },
+  {
+    "file": "hisui.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "HIS_A_20_00_N00_01_01.NXGZ",
+      "sector": 314881
+    },
+    "size": [
+      358,
+      1024
+    ]
+  },
+  {
+    "file": "kohaku.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "KOH_A_00_30_N01_07_07.NXGZ",
+      "sector": 676525
+    },
+    "size": [
+      239,
+      1024
+    ]
+  },
+  {
+    "file": "mansion.webp",
+    "source": {
+      "archive": "w_allpaccg",
+      "entry": "IMG3026.JPG",
+      "sector": 3353
+    },
+    "size": [
+      896,
+      504
+    ]
+  },
+  {
+    "file": "drawing-room.webp",
+    "source": {
+      "archive": "w_allpaccg",
+      "entry": "IMG3034.JPG",
+      "sector": 4641
+    },
+    "size": [
+      896,
+      504
+    ]
+  },
+  {
+    "file": "mansion-night.webp",
+    "source": {
+      "archive": "w_allpaccg",
+      "entry": "IMG3025.JPG",
+      "sector": 3224
+    },
+    "size": [
+      896,
+      504
+    ]
+  },
+  {
+    "file": "vita-bubble.webp",
+    "source": {
+      "repository": "ATSPwang618/tsik-vita",
+      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
+      "path": "项目截图/2026-10-31-203113.jpg"
+    },
+    "size": [
+      960,
+      544
+    ]
+  },
+  {
+    "file": "vita-livearea.webp",
+    "source": {
+      "repository": "ATSPwang618/tsik-vita",
+      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
+      "path": "项目截图/2026-10-31-203123.jpg"
+    },
+    "size": [
+      960,
+      544
+    ]
+  },
+  {
+    "file": "vita-title.webp",
+    "source": {
+      "repository": "ATSPwang618/tsik-vita",
+      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
+      "path": "项目截图/2026-10-31-203203.jpg"
+    },
+    "size": [
+      960,
+      544
+    ]
+  },
+  {
+    "file": "vita-story.webp",
+    "source": {
+      "repository": "ATSPwang618/tsik-vita",
+      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
+      "path": "项目截图/2026-10-31-203307.jpg"
+    },
+    "size": [
+      960,
+      544
+    ]
+  },
+  {
+    "file": "title-tsk.mp3",
+    "source": "User-supplied title-tsk.mp3 (byte-for-byte copy)",
+    "sha256": "a3d2b5c9662f2baa6f10ca687f052567efc8a4de669fbc6c66bae9bdc4b5aec9"
+  }
+]
