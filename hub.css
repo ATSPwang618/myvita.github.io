@@ -18,3 +18,5 @@ html[lang="en"]{--serif:Georgia,"Times New Roman",serif}
 
 header .source{margin-left:auto}html[lang="en"] .project-copy h3{font-size:clamp(25px,3.2vw,38px);line-height:1.25}html[lang="en"] .wordmark{font-size:19px}
 @media(max-width:600px){header{gap:12px;flex-wrap:wrap}header .source{font-size:9px}.language-toggle{padding:8px 10px}html[lang="en"] .wordmark{max-width:150px;font-size:17px}html[lang="en"] h1{font-size:35px;line-height:1.35}}
+
+.featured + .featured{margin-top:clamp(23px,3.6vw,38px)}
