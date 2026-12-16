@@ -84,18 +84,6 @@
     ]
   },
   {
-    "file": "arcu.webp",
-    "source": {
-      "archive": "w_allpac",
-      "entry": "ARU_A_00_01_N00_06_06.NXGZ",
-      "sector": 253668
-    },
-    "size": [
-      291,
-      1024
-    ]
-  },
-  {
     "file": "mansion.webp",
     "source": {
       "archive": "w_allpaccg",
@@ -173,5 +161,41 @@
     "sha256": "9e7478ea9ef3f1ffb5087bfceb85fd07db3b27a8b4cc8919d6dbab5444c7bdbe",
     "source_sha256": "a3d2b5c9662f2baa6f10ca687f052567efc8a4de669fbc6c66bae9bdc4b5aec9",
     "processing": "Constant gain +17.9 dB, encoded as MP3 for web playback"
+  },
+  {
+    "file": "hero-battle-1.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG1020.NXGZ",
+      "sector": 135275
+    },
+    "size": [
+      1313,
+      789
+    ]
+  },
+  {
+    "file": "hero-battle-2.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG1025.NXGZ",
+      "sector": 136442
+    },
+    "size": [
+      1313,
+      789
+    ]
+  },
+  {
+    "file": "hero-battle-3.webp",
+    "source": {
+      "archive": "w_allpac",
+      "entry": "IMG1500.JPG",
+      "sector": 175362
+    },
+    "size": [
+      788,
+      443
+    ]
   }
 ]

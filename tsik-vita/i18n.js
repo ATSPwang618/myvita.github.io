@@ -28,9 +28,6 @@ window.siteTranslations = {
   "PS VITA / PS TV · 非官方移植": "PS VITA / PS TV · UNOFFICIAL PORT",
   "月姬": "TSUKIHIME",
   "当城市沉入夜色，蓝玻璃之月在掌中升起。": "Night falls over the city. A blue glass moon rises in your hands.",
-  "获取 VPK": "Get the VPK",
-  "浏览画廊": "Explore the gallery",
-  "向下探索": "SCROLL TO EXPLORE",
   "掌中的月夜": "A moonlit night, handheld",
   "这是《月姬 -A piece of blue glass moon-》的非官方 PS Vita / PS TV 移植。项目基于 knife 与 mofa-vita，使用 Vita 原生 GXM 渲染。": "This unofficial PS Vita / PS TV port of Tsukihime -A piece of blue glass moon- builds on knife and mofa-vita, with native GXM rendering on Vita.",
   "Vita 原生 GXM 渲染": "Native Vita GXM rendering",
@@ -59,6 +56,7 @@ window.siteTranslations = {
   "下一张": "Next image",
   "Vita 实机演示": "On-device Vita screenshots",
   "从黄昏的街道到深夜的远野邸。点击风景图查看大图。": "From streets at dusk to the Tohno mansion at night. Select a scene to open it at full size.",
-  "暂停粒子": "Pause particles",
-  "开启动效": "Enable particles"
+  "开启动效": "Enable motion",
+  "浏览项目": "Explore the project",
+  "暂停动效": "Pause motion"
 };

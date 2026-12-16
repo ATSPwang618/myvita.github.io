@@ -14,9 +14,17 @@ class Site(HTMLParser):
             ref = attrs.get(k, '')
             if not ref or urlsplit(ref).scheme: continue
             if ref.startswith('#'): self.anchors.append(ref[1:])
-            else: self.refs.append(ref)
+            else: self.refs.append(urlsplit(ref).path)
 markup = (root/'index.html').read_text(encoding='utf-8')
 s = Site(); s.feed(markup)
+hero = re.search(r'<section class="hero".*?</section>', markup, re.S)[0]
+reel = re.findall(r'<img class="hero-shot[^"]*" src="(assets/hero-battle-[^"]+\.webp)"', hero)
+assert len(reel) == len(set(reel)) == 3, 'Hero must have three distinct battle CGs'
+assert 'hero-character' not in hero and 'arcu.webp' not in hero
+assert re.findall(r'<a[^>]*href="([^"]+)"', hero) == ['#about'], 'Hero must have only one project CTA'
+assert '浏览项目' in hero and '获取 VPK' not in hero and '浏览画廊' not in hero
+assert 'https://github.com/ATSPwang618/tsik-vita/releases/latest' in markup[markup.index('id="install"'):]
+
 gallery = re.search(r'<section[^>]*id="gallery".*?</section>', markup, re.S)[0]
 about = re.search(r'<section[^>]*id="about".*?</section>', markup, re.S)[0]
 scene_count = gallery.count('data-lightbox="scenes"')
@@ -25,7 +33,7 @@ assert all(item == 'scenes' for item in re.findall(r'data-lightbox="([^"]+)"', g
 assert 'data-filter' not in gallery and 'assets/vita-' not in gallery
 assert about.count('data-lightbox="vita"') == 4, 'Keep all Vita captures in the port section'
 assert markup.count('class="chapter-art"') == 3, 'Each chapter gets its own original art'
-assert 'id="moon-dust"' in markup and 'src="atmosphere.js"' in markup
+assert 'id="moon-dust"' in markup and 'atmosphere.js' in s.refs
 assert len(s.ids) == len(set(s.ids)), 'Duplicate IDs'
 assert set(s.anchors) <= set(s.ids), 'Unresolved anchors'
 assert all((root/ref).exists() for ref in s.refs), [ref for ref in s.refs if not (root/ref).exists()]

@@ -11,11 +11,11 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:image" content="https://atspwang618.github.io/myvita.github.io/tsik-vita/assets/vita-title.webp">
   <link rel="icon" type="image/svg+xml" href="assets/moon-mark.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script src="i18n.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=battle-reel-1">
+  <script src="i18n.js?v=battle-reel" defer></script>
   <script src="../language.js" defer></script>
   <script src="site.js" defer></script>
-  <script src="atmosphere.js" defer></script>
+  <script src="atmosphere.js?v=battle-reel" defer></script>
 </head>
 <body>
 <a href="#content" class="skip">跳到正文</a>
@@ -23,16 +23,16 @@
   <div class="bar wrap">
     <a class="brand" href="../" aria-label="返回阡陌作品展"><img src="assets/moon-mark.svg" width="23" height="23" alt=""><span>阡陌作品展</span></a>
     <nav aria-label="项目导航"><a href="#about">移植</a><a href="#gallery">画廊</a><a href="#install">安装</a></nav>
-    <div class="utilities"><button type="button" class="motion-toggle" aria-pressed="false" hidden>暂停粒子</button><button type="button" class="language-toggle" lang="en">English</button></div>
+    <div class="utilities"><button type="button" class="motion-toggle" aria-pressed="false" hidden>暂停动效</button><button type="button" class="language-toggle" lang="en">English</button></div>
   </div>
 </header>
 <canvas id="moon-dust" aria-hidden="true"></canvas>
 <main id="content">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-stage" aria-hidden="true">
-      <img src="assets/city-night.webp" width="1259" height="823" alt="" class="hero-city" fetchpriority="high">
-      <div class="hero-moon"></div><div class="hero-diagonal"></div>
-      <img src="assets/arcu.webp" width="291" height="1024" alt="" class="hero-character" fetchpriority="high">
+      <img class="hero-shot hero-shot--1" src="assets/hero-battle-1.webp" width="1313" height="789" alt="" fetchpriority="high" decoding="async">
+      <img class="hero-shot hero-shot--2" src="assets/hero-battle-2.webp" width="1313" height="789" alt="" fetchpriority="low" decoding="async">
+      <img class="hero-shot hero-shot--3" src="assets/hero-battle-3.webp" width="788" height="443" alt="" fetchpriority="low" decoding="async">
     </div>
     <div class="hero-layout wrap">
       <div class="hero-copy">
@@ -40,14 +40,10 @@
         <h1 id="hero-title">月姬</h1>
         <p class="hero-subtitle">A piece of blue glass moon</p>
         <p class="hero-lead">当城市沉入夜色，蓝玻璃之月在掌中升起。</p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/ATSPwang618/tsik-vita/releases/latest">获取 VPK <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#gallery">浏览画廊 <span aria-hidden="true">↓</span></a>
-        </div>
+        <a class="button primary" href="#about">浏览项目 <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-credit">01 / ARCUEID BRUNESTUD</p>
     </div>
-    <div class="hero-index wrap"><span>TSUKIHIME / VITA</span><span>— A BLUE GLASS MOON —</span><a href="#about">向下探索 ↓</a></div>
+    <div class="hero-index wrap"><span>TSUKIHIME / VITA</span><span>A PIECE OF BLUE GLASS MOON</span></div>
   </section>
   <div class="chapters">
     <section class="chapter about" id="about" aria-labelledby="about-title">
