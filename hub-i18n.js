@@ -17,14 +17,13 @@ window.siteTranslations = {
   "为这台掌机移植喜欢的游戏。": "Bringing favorite games to this handheld.",
   "这里收录实机画面、开发记录，": "Explore hardware screenshots, development stories,",
   "以及每个项目的使用说明。": "and a guide to getting each project running.",
-  "个人 PS Vita 移植作品展": "Independent PS Vita port exhibition",
-  "当前展览": "Now on display",
+  "浏览书架": "Browse the shelf",
+  "作品书架": "Project shelf",
+  "选择一本封面，进入对应的项目展览。": "Choose a cover to explore its project.",
   "进入魔法使之夜 PS Vita 宣传网站": "Visit the Witch on the Holy Night PS Vita exhibition",
   "苍崎青子施展魔法的游戏原画": "Original game artwork of Aoko Aozaki casting magic",
   "从最初预览到原生移植，三年多的开发记录。": "Over three years of development, from the first preview to a native port.",
   "进入作品展览": "Explore the exhibition",
-  "其他作品": "More projects",
-  "页面整理中，完成后在这里更新。": "More exhibitions will be added as their pages are ready.",
   "爱好者移植作品展 · 各作品及美术版权归原权利人所有": "A fan port exhibition. Games and artwork belong to their respective rights holders.",
   "网站仓库 ↗": "Website source ↗"
 };

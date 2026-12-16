@@ -6,32 +6,48 @@
   <meta name="theme-color" content="#10151c">
   <meta name="description" content="ATSPwang 的 PS Vita 移植作品展览。探索《魔法使之夜》与《月姬 R》的实机画面、项目介绍和安装说明。">
   <title>阡陌· PS Vita 移植作品展</title>
-  <link rel="stylesheet" href="hub.css?v=exhibit-02">
-  <script src="hub-i18n.js?v=exhibit-02" defer></script>
+  <link rel="stylesheet" href="hub.css?v=bookshelf-2">
+  <script src="hub-i18n.js?v=bookshelf-1" defer></script>
   <script src="language.js" defer></script>
   <script src="hub.js" defer></script>
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"></div><button class="motion-toggle" aria-pressed="false" aria-label="暂停页面动效">暂停动效</button>
   <div class="hub-atmosphere" aria-hidden="true"><canvas class="atmosphere"></canvas><div class="hub-orbit"></div></div>
-  <header class="wrap"><a class="wordmark" href="./">掌中故事<span>个人PS Vita 移植作品展</span></a><a class="source" href="https://github.com/ATSPwang618" target="_blank" rel="noopener noreferrer">ATSPwang / GitHub ↗</a><button class="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button></header>
+  <header class="site-header wrap"><a class="wordmark" href="./">掌中故事<span>个人PS Vita 移植作品展</span></a><a class="source" href="https://github.com/ATSPwang618" target="_blank" rel="noopener noreferrer">ATSPwang / GitHub ↗</a><button class="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button></header>
   <main class="wrap collection">
-    <section class="intro" aria-labelledby="title"><p class="intro-note">阡陌的移植作品</p><h1 id="title">VITA的故事，<br>依然未完。</h1><p class="intro-description">为这台掌机移植喜欢的游戏。<br>这里收录实机画面、开发记录，<br>以及每个项目的使用说明。</p><div class="collection-device" data-tilt aria-hidden="true"><img class="collection-screen" src="mofa-vita/assets/01-title.webp" width="960" height="544" alt=""><img class="collection-frame" src="mofa-vita/assets/vita-device.webp" width="1154" height="519" alt=""></div><p class="owner-note">个人 PS Vita 移植作品展</p></section>
-    <section id="works" class="works" aria-labelledby="works-title"><h2 id="works-title">当前展览</h2>
-      <a class="featured" data-tilt href="mofa-vita/" aria-label="进入魔法使之夜 PS Vita 宣传网站"><div class="cover-art"><img src="mofa-vita/assets/hero-magic.webp" width="1024" height="760" alt="苍崎青子施展魔法的游戏原画"><span class="cover-platform">PlayStation Vita</span><span class="cover-index" aria-hidden="true">01</span></div><div class="project-copy"><p class="project-en">Witch on the Holy Night</p><h3>魔法使之夜</h3><p class="project-description">2023.06 — 2026.11<br>从最初预览到原生移植，三年多的开发记录。</p><span class="enter">进入作品展览 <b aria-hidden="true">↗</b></span></div></a>
-      <a class="featured" data-tilt href="tsik-vita/" aria-label="进入月姬 R PS Vita 宣传网站">
-        <div class="cover-art">
-          <img src="tsik-vita/assets/hero-battle-1.webp" width="1313" height="789" alt="" loading="lazy" decoding="async">
-          <span class="cover-platform">PlayStation Vita</span><span class="cover-index" aria-hidden="true">02</span>
+    <section class="intro" aria-labelledby="title">
+      <div class="intro-copy">
+        <p class="intro-note">阡陌的移植作品</p>
+        <h1 id="title">VITA的故事，<br>依然未完。</h1>
+        <p class="intro-description">为这台掌机移植喜欢的游戏。<br>这里收录实机画面、开发记录，<br>以及每个项目的使用说明。</p>
+        <a class="shelf-link" href="#works"><span>浏览书架</span><span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="device-display">
+        <div class="collection-device" data-tilt aria-hidden="true">
+          <img class="collection-screen" src="mofa-vita/assets/01-title.webp" width="960" height="544" alt="">
+          <img class="collection-frame" src="mofa-vita/assets/vita-device.webp" width="1154" height="519" alt="" fetchpriority="high">
         </div>
-        <div class="project-copy">
-          <p class="project-en">A piece of blue glass moon</p>
-          <h3>月姬 R</h3>
-          <p class="project-description">《月姬》重制版的非官方 PS Vita 移植。展页收录原作风景、Vita 实机截图与安装指南。</p>
-          <span class="enter">进入作品展览 <b aria-hidden="true">↗</b></span>
-        </div>
-      </a>
-      <div class="next-work"><h3>其他作品</h3><p>页面整理中，完成后在这里更新。</p></div>
+        <figcaption>PlayStation Vita</figcaption>
+      </figure>
+    </section>
+    <section id="works" class="works" aria-labelledby="works-title">
+      <header class="shelf-heading"><h2 id="works-title">作品书架</h2><p>选择一本封面，进入对应的项目展览。</p></header>
+      <div class="project-shelf">
+        <a class="featured" data-tilt href="mofa-vita/" aria-label="进入魔法使之夜 PS Vita 宣传网站"><div class="cover-art"><img src="mofa-vita/assets/hero-magic.webp" width="1024" height="760" alt="苍崎青子施展魔法的游戏原画"><span class="cover-platform">PlayStation Vita</span><span class="cover-index" aria-hidden="true">01</span></div><div class="project-copy"><p class="project-en">Witch on the Holy Night</p><h3>魔法使之夜</h3><p class="project-description">2023.06 — 2026.11<br>从最初预览到原生移植，三年多的开发记录。</p><span class="enter">进入作品展览 <b aria-hidden="true">↗</b></span></div></a>
+        <a class="featured" data-tilt href="tsik-vita/" aria-label="进入月姬 R PS Vita 宣传网站">
+          <div class="cover-art">
+            <img src="tsik-vita/assets/hero-battle-1.webp" width="1313" height="789" alt="" loading="lazy" decoding="async">
+            <span class="cover-platform">PlayStation Vita</span><span class="cover-index" aria-hidden="true">02</span>
+          </div>
+          <div class="project-copy">
+            <p class="project-en">A piece of blue glass moon</p>
+            <h3>月姬 R</h3>
+            <p class="project-description">《月姬》重制版的非官方 PS Vita 移植。展页收录原作风景、Vita 实机截图与安装指南。</p>
+            <span class="enter">进入作品展览 <b aria-hidden="true">↗</b></span>
+          </div>
+        </a>
+      </div>
     </section>
   </main>
   <footer class="wrap"><span>ATSPwang &amp; contributors</span><p>爱好者移植作品展 · 各作品及美术版权归原权利人所有</p><a href="https://github.com/ATSPwang618/myvita.github.io" target="_blank" rel="noopener noreferrer">网站仓库 ↗</a></footer>
