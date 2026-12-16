@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const source = fs.readFileSync(require('node:path').join(__dirname, '../site.js'), 'utf8');
+const source = fs.readFileSync(require('node:path').join(__dirname, '../bgm.js'), 'utf8');
 function element() {
   const listeners = new Map();
   return {
@@ -22,12 +22,11 @@ function openPage({ block = false, activation = false } = {}) {
   audio.pause = () => { audio.paused = true; audio.fire('pause'); };
   const music = { ...element(), contains: target => target === music };
   const label = element(), status = element();
-  const box = { ...element(), querySelector: () => element() };
   const document = {
-    ...element(), querySelectorAll: () => [],
-    querySelector: id => ({ '#bgm': audio, '.music-toggle': music, '.music-label': label, '#music-status': status, '.lightbox': box })[id] ?? element()
+    ...element(),
+    querySelector: id => ({ '#bgm': audio, '.music-toggle': music, '.music-label': label, '#music-status': status })[id] ?? element()
   };
-  vm.runInNewContext(source, { document, window: { navigator: { userActivation: { isActive: activation } } }, sessionStorage: { getItem: () => '1', setItem: () => {} } });
+  vm.runInNewContext(source, { document, window: { navigator: { userActivation: { isActive: activation } } } });
   return { audio, music, label, status, document };
 }
 const settled = () => new Promise(resolve => setImmediate(resolve));

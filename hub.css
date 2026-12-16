@@ -148,3 +148,15 @@ html[lang="en"] .project-copy h3 { font-size: clamp(19px, 2.45vw, 32px); overflo
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-tilt] { transform: none !important; }
 }
+
+/* Match the homepage motion control without covering it. */
+.hub-music { position: fixed; right: 18px; bottom: 60px; z-index: 45; }
+.music-toggle {
+  display: flex; gap: 7px; align-items: center; min-height: 38px; padding: 7px 14px;
+  color: var(--paper); background: #10172de0; border: 1px solid #a9c7ed66;
+  border-radius: 30px; cursor: pointer; font-size: 11px;
+}
+.music-toggle:hover, .music-toggle[aria-pressed="true"] { background: #263950; }
+.music-toggle span[aria-hidden] { font-size: 15px; line-height: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+@media (max-width: 670px) { .hub-music { right: 10px; bottom: 52px; } }

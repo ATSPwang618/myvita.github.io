@@ -4,7 +4,9 @@ import sys, json, re
 from urllib.parse import urlsplit
 root = Path(sys.argv[1] if len(sys.argv)>1 else Path(__file__).resolve().parents[1])
 class Site(HTMLParser):
-    refs, ids, anchors, audio, images = [], [], [], [], []
+    def __init__(self):
+        super().__init__()
+        self.refs, self.ids, self.anchors, self.audio, self.images = [], [], [], [], []
     def handle_starttag(self, name, attrs):
         attrs = dict(attrs)
         if 'id' in attrs: self.ids.append(attrs['id'])
@@ -55,3 +57,15 @@ if manifest.exists():
     data = json.loads(manifest.read_text(encoding='utf-8'))
     assert all((root/'assets'/item['file']).is_file() for item in data)
 print(f'OK: {len(s.images)} images, {len(s.ids)} unique IDs, {len(s.refs)} local references, looping BGM')
+
+# Both routes must use the same shipped audio file and playback controller.
+hub = Site()
+if (root.parent/'index.html').is_file():
+    hub.feed((root.parent/'index.html').read_text(encoding='utf-8'))
+    assert len(hub.audio) == 1, 'Expected one homepage audio player'
+    player = hub.audio[0]
+    assert player['src'] == 'tsik-vita/assets/title-tsk.mp3'
+    assert 'loop' in player and 'muted' not in player
+    assert 'tsik-vita/bgm.js' in hub.refs and 'bgm.js' in s.refs
+    assert (root.parent/player['src']).samefile(root/s.audio[0]['src'])
+    print('OK: homepage and project share one looping MP3 and playback script')

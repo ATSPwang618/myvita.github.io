@@ -1,4 +1,10 @@
 window.siteTranslations = {
+  "播放音乐": "Play music",
+  "暂停音乐": "Pause music",
+  "音乐加载中": "Loading music",
+  "重试音乐": "Retry music",
+  "浏览器拦截了自动播放，点一下页面即可开启音乐。": "Autoplay is blocked. Click or tap the page to start the music.",
+  "音乐暂时无法播放，请重试。": "Music could not play. Please try again.",
   "暂停页面动效": "Pause page animations",
   "暂停动效": "Pause motion",
   "开启页面动效": "Enable page animations",
