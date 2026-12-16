@@ -108,11 +108,51 @@
     ]
   },
   {
-    "file": "vita-bubble.webp",
+    "file": "vita-title.webp",
     "source": {
       "repository": "ATSPwang618/tsik-vita",
-      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
-      "path": "项目截图/2026-10-31-203113.jpg"
+      "ref": "052afb1b378e9a431fdfca56774008960530f13f",
+      "path": "项目截图/2026-12-16-183509.jpg",
+      "sha256": "6d1ca719be068244bce653013735169b68670e1c3c2c83818a7dcb26044fb4c0"
+    },
+    "size": [
+      960,
+      544
+    ]
+  },
+  {
+    "file": "vita-cg-gallery.webp",
+    "source": {
+      "repository": "ATSPwang618/tsik-vita",
+      "ref": "052afb1b378e9a431fdfca56774008960530f13f",
+      "path": "项目截图/2026-12-16-183542.jpg",
+      "sha256": "63dc70c35942468a1e0a56373e574b472c57fbcf451b098f6ffb22bbba39d7b6"
+    },
+    "size": [
+      960,
+      544
+    ]
+  },
+  {
+    "file": "vita-narration.webp",
+    "source": {
+      "repository": "ATSPwang618/tsik-vita",
+      "ref": "052afb1b378e9a431fdfca56774008960530f13f",
+      "path": "项目截图/2026-12-16-183630.jpg",
+      "sha256": "7a02cd076211e1aabbef8fc5550f24f1fa9d3485f820bac0e55096fe1cf2aac0"
+    },
+    "size": [
+      960,
+      544
+    ]
+  },
+  {
+    "file": "vita-dialogue.webp",
+    "source": {
+      "repository": "ATSPwang618/tsik-vita",
+      "ref": "052afb1b378e9a431fdfca56774008960530f13f",
+      "path": "项目截图/2026-12-16-183652.jpg",
+      "sha256": "b619dae02e00c2fd631556be49106d0890613811554ca7f50c9e3b0ae27e3caf"
     },
     "size": [
       960,
@@ -123,8 +163,9 @@
     "file": "vita-livearea.webp",
     "source": {
       "repository": "ATSPwang618/tsik-vita",
-      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
-      "path": "项目截图/2026-10-31-203123.jpg"
+      "ref": "052afb1b378e9a431fdfca56774008960530f13f",
+      "path": "项目截图/2026-12-16-183414.jpg",
+      "sha256": "778317b0344ae1c88f123841977a6246243276b60a33141e915be4ae5f6a1825"
     },
     "size": [
       960,
@@ -132,23 +173,12 @@
     ]
   },
   {
-    "file": "vita-title.webp",
+    "file": "vita-bubble.webp",
     "source": {
       "repository": "ATSPwang618/tsik-vita",
-      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
-      "path": "项目截图/2026-10-31-203203.jpg"
-    },
-    "size": [
-      960,
-      544
-    ]
-  },
-  {
-    "file": "vita-story.webp",
-    "source": {
-      "repository": "ATSPwang618/tsik-vita",
-      "ref": "a4939d2f572df5e0cbf73cd9fe239982c26c83b9",
-      "path": "项目截图/2026-10-31-203307.jpg"
+      "ref": "052afb1b378e9a431fdfca56774008960530f13f",
+      "path": "项目截图/2026-12-16-183359.jpg",
+      "sha256": "c2b9fdfbdfd889581ad55fcc34578761cf2343e64452a81acd8b435e3b34b155"
     },
     "size": [
       960,

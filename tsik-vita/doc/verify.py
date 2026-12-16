@@ -40,7 +40,9 @@ scene_count = gallery.count('data-lightbox="scenes"')
 assert scene_count == 6, 'Expected six curated scenery images'
 assert all(item == 'scenes' for item in re.findall(r'data-lightbox="([^"]+)"', gallery))
 assert 'data-filter' not in gallery and 'assets/vita-' not in gallery
-assert about.count('data-lightbox="vita"') == 4, 'Keep all Vita captures in the port section'
+assert about.count('data-lightbox="vita"') == 6, 'Keep all six Vita captures in the port section'
+for label in ('Vita 标题画面', '游戏内 CG 画廊', '简体中文旁白', '简体中文对白', 'LiveArea 启动页', '主界面气泡'):
+    assert label in about, label
 assert markup.count('class="chapter-art"') == 3, 'Each chapter gets its own original art'
 assert 'id="moon-dust"' in markup and 'atmosphere.js' in s.refs
 assert len(s.ids) == len(set(s.ids)), 'Duplicate IDs'
