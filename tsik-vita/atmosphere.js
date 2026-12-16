@@ -14,15 +14,23 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = false, frame = 0, last = 0, elapsed = 0;
   let width = 0, height = 0;
-  const particles = Array.from({ length: 46 }, (_, i) => ({
-    x: ((i * 67 + 19) % 113) / 113,
-    y: ((i * 43 + 11) % 109) / 109,
-    radius: 0.65 + (i % 6) * 0.23,
-    drift: 6 + i % 11,
-    rise: 4 + (i % 13) * 0.8,
-    phase: i * 1.83,
-    glass: i % 9 === 0
+  const layers = [
+    { count: 48, mobile: 28, speed: 17, size: 1.7, tint: '#d9efff', shape: 'dust' },
+    { count: 32, mobile: 15, speed: 34, size: 4.8, tint: '#86bfff', shape: 'glass' },
+    { count: 20, mobile: 8, speed: 59, size: 18, tint: '#aed8ff', shape: 'trail' }
+  ].map((layer, index) => ({
+    ...layer,
+    seeds: Array.from({ length: layer.count }, (_, i) => {
+      const n = i + 17 * index;
+      return {
+        x: ((n * 67 + 19) % 113) / 113,
+        y: ((n * 43 + 11) % 109) / 109,
+        scale: 0.42 + (n % 7) / 10,
+        phase: n * 1.83
+      };
+    })
   }));
+  const wrap = (value, span) => ((value % span) + span) % span;
   function resize() {
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
@@ -37,22 +45,42 @@
     elapsed += last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
     ctx.clearRect(0, 0, width, height);
-    const count = width < 620 ? 23 : particles.length;
-    for (let i = 0; i < count; i++) {
-      const p = particles[i];
-      const x = p.x * width + Math.sin(elapsed * 0.35 + p.phase) * p.drift;
-      const travel = height + 36;
-      const y = ((p.y * travel - elapsed * p.rise) % travel + travel) % travel - 18;
-      ctx.globalAlpha = 0.24 + 0.38 * (1 + Math.sin(elapsed * 0.7 + p.phase)) / 2;
-      ctx.fillStyle = p.glass ? '#a9c9ff' : '#d9efff';
-      ctx.beginPath();
-      if (p.glass) {
-        ctx.moveTo(x, y - 3);
-        ctx.lineTo(x + 1.7, y);
-        ctx.lineTo(x, y + 3);
-        ctx.lineTo(x - 1.7, y);
-      } else ctx.arc(x, y, p.radius, 0, Math.PI * 2);
-      ctx.fill();
+    const compact = width < 620;
+    for (const layer of layers) {
+      const count = compact ? layer.mobile : layer.count;
+      // The brighter foreground passes through the battle reel, not the body copy.
+      const intensity = reelVisible ? 1 : layer.shape === 'dust' ? 0.85 : 0.38;
+      ctx.fillStyle = ctx.strokeStyle = layer.tint;
+      for (let i = 0; i < count; i++) {
+        const p = layer.seeds[i];
+        const distance = elapsed * layer.speed * (0.48 + p.scale);
+        const x = wrap(p.x * width + distance * 0.64 + 10 * Math.sin(elapsed * 0.65 + p.phase), width + 64) - 32;
+        const y = wrap(p.y * height - distance, height + 64) - 32;
+        const size = layer.size * p.scale * (compact ? 0.78 : 1);
+        const shimmer = 0.42 + 0.58 * (1 + Math.sin(elapsed * 1.5 + p.phase)) / 2;
+        ctx.globalAlpha = intensity * shimmer * (layer.shape === 'glass' ? 0.72 : 0.55);
+        ctx.beginPath();
+        if (layer.shape === 'trail') {
+          ctx.lineWidth = 0.65 + p.scale * 0.55;
+          ctx.moveTo(x - size * 0.65, y + size);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+        } else if (layer.shape === 'glass') {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(elapsed * 0.56 + p.phase);
+          ctx.moveTo(0, -size * 1.5);
+          ctx.lineTo(size * 0.67, 0);
+          ctx.lineTo(-size * 0.15, size);
+          ctx.lineTo(-size * 0.46, -size * 0.07);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        } else {
+          ctx.arc(x, y, size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     }
     ctx.globalAlpha = 1;
     frame = requestAnimationFrame(render);

@@ -17,6 +17,15 @@ class Site(HTMLParser):
             else: self.refs.append(urlsplit(ref).path)
 markup = (root/'index.html').read_text(encoding='utf-8')
 s = Site(); s.feed(markup)
+header = re.search(r'<header class="site-header".*?</header>', markup, re.S)[0]
+assert re.search(r'class="brand" href="#top".*?<span>月姬 重制版</span>', header, re.S)
+assert re.findall(r'<a href="(#[^"]+)">([^<]+)</a>', header) == [
+    ('#about', 'Vita 实机'), ('#gallery', '画廊'), ('#install', '如何安装')
+]
+style = (root/'styles.css').read_text(encoding='utf-8')
+assert 'class="hero-sweep"' in markup and '@keyframes hero-glass-sweep' in style
+assert 'data-reel-paused' in style and 'prefers-reduced-motion:reduce' in style
+
 hero = re.search(r'<section class="hero".*?</section>', markup, re.S)[0]
 reel = re.findall(r'<img class="hero-shot[^"]*" src="(assets/hero-battle-[^"]+\.webp)"', hero)
 assert len(reel) == len(set(reel)) == 3, 'Hero must have three distinct battle CGs'
