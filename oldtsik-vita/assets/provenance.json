@@ -161,6 +161,27 @@
           "sha256": "615af05cffd463ab8b631b4c85526fa86b0ab59da89e6b12846355016635f15e"
         }
       ]
+    },
+    {
+      "file": "classic-cover.webp",
+      "size": [
+        1280,
+        720
+      ],
+      "sources": [
+        {
+          "path": "game/gui/classic/title.webp",
+          "sha256": "a8cda44b90a1da80b4ee3880a678efdc43366c841abc39fe7c9a62610a1843f7"
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "file": "08.mp3",
+    "source": "game/audio/08.wav",
+    "source_sha256": "9c657dd7c11af90bc5c574ce1175ebc65cabb58f018d447a4c6e4995649ecf9d",
+    "sha256": "318be7896ffbce67a36f6fbfc3f1a543672b22f55528e3b2a28b0c15d025cbc3",
+    "duration_seconds": 192.906667,
+    "processing": "Full-length MP3 transcode, no cuts, gain adjustment or new music."
+  }
 }

@@ -46,5 +46,11 @@ window.siteTranslations = {
   "查看大图": "Full image",
   "关闭大图": "Close image",
   "登录 GitHub，打开一次成功的 Vita 构建，下载并解压 tsukihime-classic-vita-engine，安装其中的 blueglass-native.vpk。": "Sign in to GitHub and open a successful Vita build. Download and extract tsukihime-classic-vita-engine, then install blueglass-native.vpk.",
-  "将 PAK 复制到下方路径，不要解压。更新时保留同目录的 saves/，从主屏幕打开 Tsukihime-2000。": "Copy the PAK to the following path without unpacking it. Keep the saves/ directory when updating. Launch Tsukihime-2000 from the home screen."
+  "将 PAK 复制到下方路径，不要解压。更新时保留同目录的 saves/，从主屏幕打开 Tsukihime-2000。": "Copy the PAK to the following path without unpacking it. Keep the saves/ directory when updating. Launch Tsukihime-2000 from the home screen.",
+  "播放音乐": "Play music",
+  "暂停音乐": "Pause music",
+  "音乐加载中": "Loading music",
+  "重试音乐": "Retry music",
+  "浏览器拦截了自动播放，点一下页面即可开启音乐。": "Autoplay is blocked. Click or tap the page to start the music.",
+  "音乐暂时无法播放，请重试。": "Music could not play. Please try again."
 };

@@ -7,18 +7,25 @@
   <title>月姬 Classic · PS Vita / Windows 移植</title>
   <meta name="description" content="把二〇〇〇年的月夜，带回掌心。浏览旧版《月姬》的 PS Vita 实机截图、移植特色与安装指南。">
   <meta property="og:title" content="月姬 Classic">
-  <meta property="og:image" content="https://atspwang618.github.io/myvita.github.io/oldtsik-vita/assets/title-menu.webp">
-  <link rel="stylesheet" href="styles.css">
-  <script src="i18n.js" defer></script>
+  <meta property="og:image" content="https://atspwang618.github.io/myvita.github.io/oldtsik-vita/assets/classic-cover.webp">
+  <link rel="stylesheet" href="styles.css?v=classic-08">
+  <script src="i18n.js?v=classic-08" defer></script>
   <script src="../language.js" defer></script>
   <script src="site.js" defer></script>
+  <script src="../tsik-vita/bgm.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
 <header class="wrap mast">
   <a href="../" class="back">掌中故事</a>
   <nav aria-label="项目导航"><a href="#about">移植特色</a><a href="#gallery">实机画面</a><a href="#install">如何安装</a></nav>
-  <button class="language-toggle" type="button" lang="en">English</button>
+  <div class="controls">
+    <button class="music-toggle" type="button" aria-pressed="false" aria-describedby="music-status">
+      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8v4M8 4v12M12 6v8M16 8v4"/></svg>
+      <span class="music-label">播放音乐</span>
+    </button>
+    <button class="language-toggle" type="button" lang="en">English</button>
+  </div>
 </header>
 <main id="main">
   <section class="night" aria-labelledby="title">
@@ -87,5 +94,7 @@
   <button type="button" class="close" aria-label="关闭大图">×</button>
   <figure><img alt=""><figcaption class="picker"><button class="prev" type="button" aria-label="上一张">←</button><span class="caption" aria-live="polite"></span><button class="next" type="button" aria-label="下一张">→</button></figcaption></figure>
 </dialog>
+<span id="music-status" class="visually-hidden" role="status"></span>
+<audio id="bgm" src="assets/08.mp3" loop preload="none"></audio>
 </body>
 </html>
