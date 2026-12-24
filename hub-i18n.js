@@ -1,4 +1,8 @@
 window.siteTranslations = {
+  "月姬 Classic": "Tsukihime Classic",
+  "进入月姬 Classic PS Vita 宣传网站": "Visit the Tsukihime Classic PS Vita exhibition",
+  "重温 2000 年版《月姬》。在掌机上阅读中、英、日三语故事，沿物语图谱回看分支。": "Revisit the 2000 original in Chinese, English or Japanese and retrace your choices in the story chart.",
+  "ATSPwang 的 PS Vita 移植作品展览。探索《魔法使之夜》《月姬 R》与《月姬 Classic》的实机画面、项目介绍和安装说明。": "ATSPwang’s PS Vita ports: Witch on the Holy Night, Tsukihime Remake and Tsukihime Classic. Browse screenshots and installation guides.",
   "播放音乐": "Play music",
   "暂停音乐": "Pause music",
   "音乐加载中": "Loading music",

@@ -1,0 +1,166 @@
+{
+  "repository": "https://github.com/ATSPwang618/oldtsik-vita",
+  "description": "Earlier Vita captures, supplied device illustration and handheld photograph. In-hand image is a composite.",
+  "images": [
+    {
+      "file": "startup.webp",
+      "size": [
+        1426,
+        813
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-startup.png",
+          "sha256": "0ca967a0b2b08179ce9f29dead6ed7ce8e670ea59050ac24007420495605219f"
+        }
+      ]
+    },
+    {
+      "file": "title-menu.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-title-menu.jpg",
+          "sha256": "c97817df4c6127d1d43798da64de128e5df7675b91230f8bf4e1a6b3863de344"
+        }
+      ]
+    },
+    {
+      "file": "reading.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-reading.jpg",
+          "sha256": "615af05cffd463ab8b631b4c85526fa86b0ab59da89e6b12846355016635f15e"
+        }
+      ]
+    },
+    {
+      "file": "story-menu.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-story-menu.jpg",
+          "sha256": "90901eef8ee70fd1796fd913b317bfeb60fbb7966e6d8cc86815df8fb900c7f4"
+        }
+      ]
+    },
+    {
+      "file": "story-chart.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-story-chart.jpg",
+          "sha256": "1784054cb256d78a5f423ac80f4b697b8de4d38b450e902ebf06ce6bfe0dcd70"
+        }
+      ]
+    },
+    {
+      "file": "settings.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-settings.jpg",
+          "sha256": "8fe46e79cb413c2982ff172330348bcaf48d3aac8fde94af23784b90a04bf9d7"
+        }
+      ]
+    },
+    {
+      "file": "cg-gallery.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-cg-gallery.jpg",
+          "sha256": "bc421811caa46ff32431cf5bf0fcee30d86b7c2ff1a9a8d3a2a925c6c1cfdb39"
+        }
+      ]
+    },
+    {
+      "file": "music-room.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-music-room.jpg",
+          "sha256": "ac4d360d84d9c2d729ab6602879212fdabb4525a36c074f3793a2a0d0f61ed7b"
+        }
+      ]
+    },
+    {
+      "file": "home.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-home.jpg",
+          "sha256": "b880c306e4f3750de70e231b9bb821c822a89d00fc5572da56d3e1027e73de77"
+        }
+      ]
+    },
+    {
+      "file": "livearea.webp",
+      "size": [
+        960,
+        544
+      ],
+      "sources": [
+        {
+          "path": "docs/images/vita-livearea.jpg",
+          "sha256": "b31b2821798be5e5b485c75c1a0d0718e61cb60d2dba8d0b7311dc654b5fd9ce"
+        }
+      ]
+    },
+    {
+      "file": "console.webp",
+      "size": [
+        1154,
+        519
+      ],
+      "sources": [
+        {
+          "path": "PlayStation_Vita_illustration.svg.png",
+          "sha256": "9d3051f1c57db05c6b22ee82a607fe9b8d72493e30cc0eca52ec120a09d26796"
+        }
+      ]
+    },
+    {
+      "file": "in-hand.webp",
+      "size": [
+        1364,
+        707
+      ],
+      "sources": [
+        {
+          "path": "bg-2.webp",
+          "sha256": "aad7530a6694cec1fcd3d12e501fc4aa47b7fadae2897520722b48e10d1e27e0"
+        },
+        {
+          "path": "docs/images/vita-reading.jpg",
+          "sha256": "615af05cffd463ab8b631b4c85526fa86b0ab59da89e6b12846355016635f15e"
+        }
+      ]
+    }
+  ]
+}

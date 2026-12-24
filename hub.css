@@ -66,8 +66,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #b5e9ff; outline-offs
 .shelf-heading h2 { font: 400 clamp(26px, 3.2vw, 42px)/1.2 var(--serif); }
 .shelf-heading p { color: var(--muted); font-size: 13px; }
 .project-shelf {
-  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 315px)); justify-content: center;
-  gap: clamp(18px, 5vw, 64px); padding: clamp(18px, 4vw, 38px) clamp(10px, 4vw, 45px) 13px;
+  position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 315px)); justify-content: center;
+  gap: clamp(16px, 3vw, 38px); padding: clamp(18px, 4vw, 38px) clamp(10px, 4vw, 45px) 13px;
   background: linear-gradient(180deg, #0b1223c0, #16263cb0 76%, #0b1324e0);
   border: 1px solid #aebfe63b; border-bottom: 0; border-radius: 6px 6px 0 0;
 }
@@ -160,3 +160,9 @@ html[lang="en"] .project-copy h3 { font-size: clamp(19px, 2.45vw, 32px); overflo
 .music-toggle span[aria-hidden] { font-size: 15px; line-height: 1; }
 .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 @media (max-width: 670px) { .hub-music { right: 10px; bottom: 52px; } }
+
+.featured[href="oldtsik-vita/"] { --spine: #e7ac98; }
+@media (max-width: 740px) {
+  .project-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 23px; }
+  .featured:last-child { grid-column: 1/-1; width: calc(50% - 6px); justify-self: center; }
+}

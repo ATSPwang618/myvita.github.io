@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101222">
+  <title>月姬 Classic · PS Vita / Windows 移植</title>
+  <meta name="description" content="把二〇〇〇年的月夜，带回掌心。浏览旧版《月姬》的 PS Vita 实机截图、移植特色与安装指南。">
+  <meta property="og:title" content="月姬 Classic">
+  <meta property="og:image" content="https://atspwang618.github.io/myvita.github.io/oldtsik-vita/assets/title-menu.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js" defer></script>
+  <script src="../language.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="wrap mast">
+  <a href="../" class="back">掌中故事</a>
+  <nav aria-label="项目导航"><a href="#about">移植特色</a><a href="#gallery">实机画面</a><a href="#install">如何安装</a></nav>
+  <button class="language-toggle" type="button" lang="en">English</button>
+</header>
+<main id="main">
+  <section class="night" aria-labelledby="title">
+    <div class="wrap spread">
+      <div class="lead">
+        <p class="kicker">2000 年版 · 非官方移植</p>
+        <h1 id="title"><span>月姬</span> <i>Classic</i></h1>
+        <p class="tagline">把二〇〇〇年的月夜，带回掌心。</p>
+        <a class="cta" href="#about">浏览项目 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="device">
+        <div class="console"><img src="assets/title-menu.webp" width="960" height="544" alt="" class="screen" fetchpriority="high"><img src="assets/console.webp" width="1154" height="519" alt="" class="shell" fetchpriority="high"></div>
+        <figcaption class="picker" hidden><button class="prev" type="button" aria-label="上一张">←</button><span class="caption" aria-live="polite"></span><button class="next" type="button" aria-label="下一张">→</button></figcaption>
+      </figure>
+    </div>
+    <div class="wrap trim"><span>PS VITA &nbsp; / &nbsp; WINDOWS</span><span>TSUKIHIME · 2000</span></div>
+  </section>
+  <section class="paper" id="about" aria-labelledby="reading-title">
+    <div class="wrap split">
+      <div class="reading">
+        <p class="kicker">THE READING EXPERIENCE</p>
+        <h2 id="reading-title">一屏文字，一页月夜。</h2>
+        <p>从熟悉的月夜标题进入故事，文字依旧一行行铺满画面。这个版本保留了 2000 年《月姬》的 NVL 全文阅读方式，为 Vita 重新编排字体和菜单，用实体按键就能翻页。</p>
+        <p>中文、英文、日文各有独立存档。想回顾走过的分支，可以打开物语图谱；想再听那段旋律、再看那幅画面，就去音乐鉴赏和绘画鉴赏。</p>
+      </div>
+      <figure><img src="assets/in-hand.webp" width="1364" height="707" alt="" loading="lazy"><figcaption>掌机阅读示意 · 屏幕为合成画面</figcaption></figure>
+    </div>
+    <div class="wrap runtime">
+      <div><strong>≈ 60 <small>FPS</small></strong><p>维护者实机测试：大部分场景约 60 FPS，实际帧率随场景变化。</p></div>
+      <div><strong>Rust <small>× GXM</small></strong><p>基于 BlueGlassHD 2.2.1，以 Rust 重写运行时。Vita 使用原生 GXM 渲染，标题背景视频由 AvPlayer 播放。</p></div>
+      <div><strong>Windows <small>/ SDL2</small></strong><p>Windows 版保留 SDL2，可读取与 Vita 相同的 PAK 游戏数据包。</p></div>
+    </div>
+  </section>
+  <section class="wrap gallery" id="gallery" aria-labelledby="gallery-title">
+    <p class="kicker">SCREEN ARCHIVE</p><h2 id="gallery-title">实机画面</h2>
+    <p class="note">以下画面来自较早版本的 PS Vita 实机记录，点击可放大查看。</p>
+    <div class="plates">
+      <a data-photo href="assets/startup.webp"><img src="assets/startup.webp" width="1426" height="813" alt="" loading="lazy"><span><em>01</em><b>开场</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/title-menu.webp"><img src="assets/title-menu.webp" width="960" height="544" alt="" loading="lazy"><span><em>02</em><b>标题菜单</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/reading.webp"><img src="assets/reading.webp" width="960" height="544" alt="" loading="lazy"><span><em>03</em><b>剧情阅读</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/story-menu.webp"><img src="assets/story-menu.webp" width="960" height="544" alt="" loading="lazy"><span><em>04</em><b>物语选单</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/story-chart.webp"><img src="assets/story-chart.webp" width="960" height="544" alt="" loading="lazy"><span><em>05</em><b>物语图谱</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/settings.webp"><img src="assets/settings.webp" width="960" height="544" alt="" loading="lazy"><span><em>06</em><b>设置</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/cg-gallery.webp"><img src="assets/cg-gallery.webp" width="960" height="544" alt="" loading="lazy"><span><em>07</em><b>绘画鉴赏</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/music-room.webp"><img src="assets/music-room.webp" width="960" height="544" alt="" loading="lazy"><span><em>08</em><b>音乐鉴赏</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/home.webp"><img src="assets/home.webp" width="960" height="544" alt="" loading="lazy"><span><em>09</em><b>主界面气泡</b><i aria-hidden="true">↗</i></span></a>
+      <a data-photo href="assets/livearea.webp"><img src="assets/livearea.webp" width="960" height="544" alt="" loading="lazy"><span><em>10</em><b>LiveArea 启动页</b><i aria-hidden="true">↗</i></span></a>
+    </div>
+  </section>
+  <section id="install" class="install" aria-labelledby="install-title">
+    <div class="wrap steps">
+      <div><p class="kicker">INSTALLATION</p><h2 id="install-title">在 Vita 上开始阅读</h2>
+        <p class="note">程序与游戏数据分开安装。请使用自己持有的原版素材。</p>
+        <a class="link" href="https://github.com/ATSPwang618/oldtsik-vita">查看项目仓库 ↗</a>
+      </div>
+      <ol>
+        <li><h3>获取并安装 VPK</h3><p>登录 GitHub，打开一次成功的 Vita 构建，下载并解压 tsukihime-classic-vita-engine，安装其中的 blueglass-native.vpk。</p><a class="link" href="https://github.com/ATSPwang618/oldtsik-vita/actions/workflows/vita-build.yml">GitHub Actions ↗</a></li>
+        <li><h3>制作三语数据包</h3><p>自备并解压 BlueGlassHD 2.2.1 Windows 版和未打补丁的 ONS《月姬》v1.4。下载完整项目仓库，按文档生成 PAK。</p><a class="link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/user-data-and-release.md">阅读数据准备指南 ↗</a></li>
+        <li><h3>复制 PAK 并启动</h3><p>将 PAK 复制到下方路径，不要解压。更新时保留同目录的 saves/，从主屏幕打开 Tsukihime-2000。</p><code>ux0:data/Tsukihime-classic/Tsukihime-classic.pak</code></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><div><p>阡陌维护的非官方移植，非 TYPE-MOON 官方发行版。原作及美术版权归各自权利人所有。</p><p>上游项目 : <a href="https://github.com/En-nagakiro/BlueGlassHD">BlueGlassHD</a> · En-nagakiro &amp; Blue Glass Engine Contributors</p></div><a href="../#works">返回作品书架 ↗</a></footer>
+<dialog aria-label="查看大图">
+  <button type="button" class="close" aria-label="关闭大图">×</button>
+  <figure><img alt=""><figcaption class="picker"><button class="prev" type="button" aria-label="上一张">←</button><span class="caption" aria-live="polite"></span><button class="next" type="button" aria-label="下一张">→</button></figcaption></figure>
+</dialog>
+</body>
+</html>
