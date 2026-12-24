@@ -196,3 +196,29 @@ body > canvas.atmosphere.reading {
 @media (prefers-reduced-motion: reduce) {
   body > canvas.atmosphere { transition: none; }
 }
+
+/* Japanese text is generally wider than the Chinese source. */
+html[lang="ja"] {
+  --serif: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', serif;
+  --sans: 'Yu Gothic', 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+  line-break: strict;
+}
+html[lang="ja"] .desktop-nav { gap:clamp(12px,2vw,30px); white-space:nowrap; }
+html[lang="ja"] .hero-lead { letter-spacing:.025em; }
+html[lang="ja"] .topic-nav button { font-size:13px; }
+html[lang="ja"] .language-toggle { white-space:nowrap; }
+@media(min-width:761px) and (max-width:980px){
+  html[lang="ja"] .site-header { gap:10px; padding-inline:3%; }
+  html[lang="ja"] .desktop-nav { font-size:12px;gap:12px; }
+  html[lang="ja"] .site-header .header-github { display:none; }
+}
+@media(max-width:760px){
+  html[lang="ja"] .hero .hero-lead { font-size:clamp(13px,3.9vw,18px);letter-spacing:0; }
+  html[lang="ja"] .hero .title-menu a { font-size:12px;padding-inline:3px; }
+  html[lang="ja"] .topic-nav button { font-size:12px; }
+  html[lang="ja"] .scene-button small { font-size:10px; }
+}
+@media(max-width:360px){
+  html[lang="ja"] .hero .title-menu a,html[lang="ja"] .topic-nav button {font-size:11px;}
+  .site-header .language-toggle[lang="ja"] {font-size:11px;padding-inline:6px;}
+}

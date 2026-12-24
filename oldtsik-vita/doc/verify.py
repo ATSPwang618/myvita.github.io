@@ -71,3 +71,13 @@ assert s.index('<body>') < s.index('<canvas class="atmosphere"') < s.index('<mai
 assert 'aria-hidden="true"' in s.split('<canvas ',1)[1].split('>',1)[0]
 assert 'motion.js' in {urlsplit(ref).path for ref in c.refs}
 print('PASS: site-wide decorative canvas, one controller and no duplicate layer')
+
+# Test the released catalogs rather than a particular JS implementation.
+import json
+catalogs=(root/'oldtsik-vita/i18n.js').read_text(encoding='utf-8')
+en,ja=[json.loads(part.split('=',1)[1].strip().rstrip(';')) for part in catalogs.strip().split('window.') if part.strip()]
+assert en.keys()==ja.keys() and all(ja[k] and ja[k]!=en[k] for k in en), 'Incomplete Japanese catalog'
+assert ja['月姬']=='月姫' and 'VPK' in ja['前往 Releases 下载 VPK ↗']
+assert all(ja[key] for key in ['开启页面动效','暂停页面动效','关闭导航','单曲循环','上一张','下一张'])
+assert 'ja_JP' in (root/'language.js').read_text(encoding='utf-8')
+print('PASS: matching English/Japanese catalogs with translated controls')
