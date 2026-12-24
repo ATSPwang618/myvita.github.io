@@ -171,3 +171,28 @@ body:has(.classic-box[open]){overflow:hidden}
   .hero .hero-lead{margin-top:16px}
   .hero .title-menu{margin-top:15px}
 }
+
+/* A single luminous layer follows the reader. Keep text, controls and screenshots clear. */
+body > canvas.atmosphere {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: .98;
+  transition: opacity .5s ease;
+}
+body:has(.classic-box[open]) > canvas.atmosphere,
+body.motion-paused > canvas.atmosphere { opacity: 0; }
+body > canvas.atmosphere.reading {
+  opacity: .84;
+  mask-image: linear-gradient(to right, #000 2%, #0009 18%, #0006 42%, #0006 58%, #0009 82%, #000 98%);
+}
+@media (max-width:700px) {
+  body > canvas.atmosphere.reading { opacity:.77; mask-image:linear-gradient(to right,#000,#0006 22%,#0006 78%,#000); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > canvas.atmosphere { transition: none; }
+}

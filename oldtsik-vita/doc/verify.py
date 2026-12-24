@@ -64,3 +64,10 @@ assert 'A piece of blue glass moon' not in s
 for image in ('mist','manor','school','rail','estate','lunar-sky','eclipse'):
     assert (root/'oldtsik-vita/assets'/(image+'.webp')).is_file(),image
 print('PASS: MOFA theme, unique document wrapper, all seven selectors, viewer and key art')
+
+# Keep the single effects layer outside the hero's clipped stacking context.
+assert s.count('<canvas class="atmosphere"') == 1
+assert s.index('<body>') < s.index('<canvas class="atmosphere"') < s.index('<main '), 'Particle layer must cover every chapter'
+assert 'aria-hidden="true"' in s.split('<canvas ',1)[1].split('>',1)[0]
+assert 'motion.js' in {urlsplit(ref).path for ref in c.refs}
+print('PASS: site-wide decorative canvas, one controller and no duplicate layer')

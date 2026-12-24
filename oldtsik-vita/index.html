@@ -11,14 +11,15 @@
   <link rel="icon" href="assets/moon.svg">
   <link rel="preload" as="image" href="assets/lunar-sky.webp">
   <link rel="stylesheet" href="../mofa-vita/styles.css">
-  <link rel="stylesheet" href="styles.css?v=moon-24b">
+  <link rel="stylesheet" href="styles.css?v=moonstorm-1">
   <script src="i18n.js?v=classic-releases-1" defer></script>
   <script src="../language.js" defer></script>
   <script src="site.js?v=moon-24b" defer></script>
   <script src="../tsik-vita/bgm.js" defer></script>
-  <script src="motion.js?v=moon-24b" defer></script>
+  <script src="motion.js?v=moonstorm-1" defer></script>
 </head>
 <body>
+  <canvas class="atmosphere" aria-hidden="true"></canvas>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
@@ -56,7 +57,7 @@
         <img class="hero-image" src="assets/rail.webp" width="640" height="480" alt="" fetchpriority="low">
         <img class="clouds" src="assets/mist.webp" width="1920" height="430" alt="">
       </div>
-      <div class="hero-shade"></div><canvas class="atmosphere" aria-hidden="true"></canvas>
+      <div class="hero-shade"></div>
       <div class="light-ribbon" aria-hidden="true"></div><div class="hero-pointer-light" aria-hidden="true"></div>
       <span class="vertical-note" aria-hidden="true">月の光、あの日のまま。</span>
       <div class="hero-content page-width">
