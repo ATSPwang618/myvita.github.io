@@ -44,3 +44,23 @@ assert track.get('id')=='bgm' and track.get('src')=='assets/08.mp3'
 assert 'loop' in track and 'muted' not in track
 assert (root/'oldtsik-vita'/track['src']).stat().st_size>10000
 print('PASS: Classic uses only looping audio/08, with its own control')
+
+# Classic shares MOFA's page structure while keeping its own artwork and audio.
+assert '2000 年经典版的现代化翻新' in s
+assert s.count('data-scene=') == 3 and 'class="atmosphere"' in s
+assert s.count('data-topic=') >= 7 and 'id="features"' in s
+assert all(x in s for x in ['54 个节点','144 组','186 幅','月蚀','AvPlayer','GXM','Hawkwin'])
+assert 'class="motion-toggle"' in s and 'class="mobile-nav"' in s
+assert 'mofa-vita/assets/' not in s
+print('PASS: Classic scenes, particles, motion control and detailed feature chapters')
+
+assert s.count('<main ') == s.count('</main>') == 1
+assert s.count('<body') == s.count('</body>') == 1
+assert s.count('class="feature-card"') == s.count('aria-controls="feature-') == 7
+assert '../mofa-vita/styles.css' in c.refs
+assert 'class="classic-box"' in s and 'class="device-scene device"' in s
+assert 'class="prev"' in s and 'class="next"' in s
+assert 'A piece of blue glass moon' not in s
+for image in ('mist','manor','school','rail','estate','lunar-sky','eclipse'):
+    assert (root/'oldtsik-vita/assets'/(image+'.webp')).is_file(),image
+print('PASS: MOFA theme, unique document wrapper, all seven selectors, viewer and key art')

@@ -4,65 +4,169 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101222">
-  <title>月姬 Classic · PS Vita / Windows 移植</title>
-  <meta name="description" content="把二〇〇〇年的月夜，带回掌心。浏览旧版《月姬》的 PS Vita 实机截图、移植特色与安装指南。">
+  <title>月姬 Classic · 2000 年经典版的现代化翻新 | PS Vita</title>
+  <meta name="description" content="2000 年《月姬》在 PS Vita 上的现代化翻新。探索三语全文阅读、物语图谱、动态标题与原生 GXM 实机表现。">
   <meta property="og:title" content="月姬 Classic">
   <meta property="og:image" content="https://atspwang618.github.io/myvita.github.io/oldtsik-vita/assets/classic-cover.webp">
-  <link rel="stylesheet" href="styles.css?v=classic-08">
-  <script src="i18n.js?v=classic-08" defer></script>
+  <link rel="icon" href="assets/moon.svg">
+  <link rel="preload" as="image" href="assets/lunar-sky.webp">
+  <link rel="stylesheet" href="../mofa-vita/styles.css">
+  <link rel="stylesheet" href="styles.css?v=moon-24b">
+  <script src="i18n.js?v=moon-24b" defer></script>
   <script src="../language.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=moon-24b" defer></script>
   <script src="../tsik-vita/bgm.js" defer></script>
+  <script src="motion.js?v=moon-24b" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
-<header class="wrap mast">
-  <a href="../" class="back">掌中故事</a>
-  <nav aria-label="项目导航"><a href="#about">移植特色</a><a href="#gallery">实机画面</a><a href="#install">如何安装</a></nav>
-  <div class="controls">
-    <button class="music-toggle" type="button" aria-pressed="false" aria-describedby="music-status">
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8v4M8 4v12M12 6v8M16 8v4"/></svg>
-      <span class="music-label">播放音乐</span>
-    </button>
-    <button class="language-toggle" type="button" lang="en">English</button>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-diagonal" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1-4-2-6-2m12 5v-4c0-1 .1-1.5-.5-2 3-.4 6-1.5 6-6a5 5 0 0 0-1.3-3.5A5 5 0 0 0 19 3s-1-.3-3.5 1.3a13 13 0 0 0-7 0C6 2.7 5 3 5 3a5 5 0 0 0-.2 3.5A5 5 0 0 0 3.5 10c0 4.5 3 5.6 6 6-.6.5-.5 1-.5 2v4"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/><rect x="7" y="7" width="10" height="10" rx="1"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Zm7-2v4m-2-2h4"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M10 20H4v-6m6 0-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V4H4v11h4"/></symbol>
+  </svg>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <button class="motion-toggle" aria-pressed="false" aria-label="暂停页面动效">暂停动效</button>
+  <audio id="bgm" src="assets/08.mp3" loop preload="none"></audio>
+  <div class="music-player">
+    <button class="music-toggle" type="button" aria-pressed="false" aria-describedby="music-status"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><span class="music-label">播放音乐</span><small>08 · <span>单曲循环</span></small></span></button>
+    <p id="music-status" role="status" aria-live="polite"></p>
   </div>
-</header>
-<main id="main">
-  <section class="night" aria-labelledby="title">
-    <div class="wrap spread">
-      <div class="lead">
-        <p class="kicker">2000 年版 · 非官方移植</p>
-        <h1 id="title"><span>月姬</span> <i>Classic</i></h1>
-        <p class="tagline">把二〇〇〇年的月夜，带回掌心。</p>
-        <a class="cta" href="#about">浏览项目 <span aria-hidden="true">↓</span></a>
+  <a class="skip-link" href="#main">跳至主要内容</a>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="月姬 Classic PS Vita 首页"><img src="assets/moon.svg" width="34" height="34" alt=""><span>月姬 Classic<small>PS Vita 移植版</small></span></a>
+    <nav class="desktop-nav" aria-label="主导航"><a href="#about">经典翻新</a><a href="#features">翻新细节</a><a href="#gallery">实机画面</a><a href="#install">安装与资源</a></nav>
+    <a class="header-github" aria-label="GitHub 项目仓库" href="https://github.com/ATSPwang618/oldtsik-vita" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-github"/></svg><span>GitHub</span><svg class="icon small"><use href="#i-diagonal"/></svg></a>
+    <button class="language-toggle" type="button" lang="en" aria-label="Switch to English">English</button>
+    <button class="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+  </header>
+  <nav id="mobile-nav" class="mobile-nav" aria-label="移动导航" hidden><a href="#about">经典翻新 <span>01</span></a><a href="#features">翻新细节 <span>02</span></a><a href="#gallery">实机画面 <span>03</span></a><a href="#install">安装与资源 <span>04</span></a></nav>
+
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <img class="hero-image is-active" src="assets/lunar-sky.webp" width="1920" height="1080" alt="" fetchpriority="high">
+        <img class="hero-image" src="assets/estate.webp" width="640" height="480" alt="" fetchpriority="low">
+        <img class="hero-image" src="assets/rail.webp" width="640" height="480" alt="" fetchpriority="low">
+        <img class="clouds" src="assets/mist.webp" width="1920" height="430" alt="">
       </div>
-      <figure class="device">
-        <div class="console"><img src="assets/title-menu.webp" width="960" height="544" alt="" class="screen" fetchpriority="high"><img src="assets/console.webp" width="1154" height="519" alt="" class="shell" fetchpriority="high"></div>
-        <figcaption class="picker" hidden><button class="prev" type="button" aria-label="上一张">←</button><span class="caption" aria-live="polite"></span><button class="next" type="button" aria-label="下一张">→</button></figcaption>
-      </figure>
-    </div>
-    <div class="wrap trim"><span>PS VITA &nbsp; / &nbsp; WINDOWS</span><span>TSUKIHIME · 2000</span></div>
-  </section>
-  <section class="paper" id="about" aria-labelledby="reading-title">
-    <div class="wrap split">
-      <div class="reading">
-        <p class="kicker">THE READING EXPERIENCE</p>
-        <h2 id="reading-title">一屏文字，一页月夜。</h2>
-        <p>从熟悉的月夜标题进入故事，文字依旧一行行铺满画面。这个版本保留了 2000 年《月姬》的 NVL 全文阅读方式，为 Vita 重新编排字体和菜单，用实体按键就能翻页。</p>
-        <p>中文、英文、日文各有独立存档。想回顾走过的分支，可以打开物语图谱；想再听那段旋律、再看那幅画面，就去音乐鉴赏和绘画鉴赏。</p>
+      <div class="hero-shade"></div><canvas class="atmosphere" aria-hidden="true"></canvas>
+      <div class="light-ribbon" aria-hidden="true"></div><div class="hero-pointer-light" aria-hidden="true"></div>
+      <span class="vertical-note" aria-hidden="true">月の光、あの日のまま。</span>
+      <div class="hero-content page-width">
+        <p class="hero-preface"><span class="signal-dot"></span>PS Vita 非官方移植版</p>
+        <h1 id="hero-title">月姬 <span>Classic</span></h1>
+        <p class="hero-english">Tsukihime · Original Edition, 2000</p>
+        <p class="hero-lead"><strong>2000 年经典版的现代化翻新</strong><br>把那一夜的月光，带回掌心。</p>
+        <nav class="title-menu" aria-label="标题选单"><a href="#about">关于这个版本</a><a href="#features">翻新细节</a><a href="#gallery">实机画面</a><a href="#install">安装与资源</a></nav>
       </div>
-      <figure><img src="assets/in-hand.webp" width="1364" height="707" alt="" loading="lazy"><figcaption>掌机阅读示意 · 屏幕为合成画面</figcaption></figure>
-    </div>
-    <div class="wrap runtime">
-      <div><strong>≈ 60 <small>FPS</small></strong><p>维护者实机测试：大部分场景约 60 FPS，实际帧率随场景变化。</p></div>
-      <div><strong>Rust <small>× GXM</small></strong><p>基于 BlueGlassHD 2.2.1，以 Rust 重写运行时。Vita 使用原生 GXM 渲染，标题背景视频由 AvPlayer 播放。</p></div>
-      <div><strong>Windows <small>/ SDL2</small></strong><p>Windows 版保留 SDL2，可读取与 Vita 相同的 PAK 游戏数据包。</p></div>
-    </div>
-  </section>
-  <section class="wrap gallery" id="gallery" aria-labelledby="gallery-title">
-    <p class="kicker">SCREEN ARCHIVE</p><h2 id="gallery-title">实机画面</h2>
-    <p class="note">以下画面来自较早版本的 PS Vita 实机记录，点击可放大查看。</p>
-    <div class="plates">
+      <div class="hero-bottom page-width">
+        <a class="scroll-cue" href="#about">往下翻，了解这个版本</a>
+        <div class="scene-picker" role="group" aria-label="切换首页原画"><span class="scene-label" aria-live="polite"></span>
+          <button type="button" class="scene-button is-active" data-scene="0" aria-pressed="true"><span>01</span><small>月下云海</small></button>
+          <button type="button" class="scene-button" data-scene="1" aria-pressed="false"><span>02</span><small>远野邸</small></button>
+          <button type="button" class="scene-button" data-scene="2" aria-pressed="false"><span>03</span><small>黄昏列车</small></button>
+        </div>
+      </div>
+      <span aria-hidden="true" class="hero-credit">原作素材合成</span>
+    </section>
+    <div class="chapter-bridge" aria-hidden="true"><span>月姬 Classic</span><i></i><span>PlayStation Vita</span><i></i><span>2000 — 2026</span></div>
+    <section id="about" class="project section-space page-width" aria-labelledby="about-title">
+      <div class="project-layout">
+        <div class="project-copy">
+          <p class="section-label">经典翻新 / 01</p>
+          <h2 id="about-title">熟悉的月夜，<br>从第一行字重新读起。</h2>
+          <p>这是 2000 年的《月姬》，不是《月姬 R》。打开游戏，依然是云海上那轮满月。进入故事，文字一行一行铺满画面，五条主线仍由你的选择串起。</p>
+          <p>在 BlueGlassHD 2.2.1 的基础上，移植版用 Rust 重写运行时，为 Vita 的 960 × 544 屏幕重新排字，接入原生 GXM、实体按键和触屏。Windows 版保留 SDL2，两端可读取同一份 PAK。</p>
+          <a class="text-link inline-link" href="#features">逐项查看七处翻新 ↘</a>
+        </div>
+        <div class="device-scene device">
+          <div class="vita-photo" data-tilt><img class="vita-photo-screen screen" src="assets/reading.webp" width="960" height="544" alt="剧情阅读"><img class="vita-photo-frame" src="assets/console.webp" width="1154" height="519" alt="" loading="lazy"></div>
+          <div class="device-caption"><span class="live-dot"></span><span>屏幕为此前版本的实机截图</span></div>
+          <div class="picker" hidden><button type="button" class="prev" aria-label="上一张">←</button><span class="caption" aria-live="polite"></span><button type="button" class="next" aria-label="下一张">→</button></div>
+        </div>
+      </div>
+      <div class="measurements">
+        <div><strong>≈ 60 <small>FPS</small></strong><p>维护者实测，大部分场景约 60 FPS，帧率随场景变化。</p></div>
+        <div><strong>960 × 544</strong><p>按 Vita 屏幕重排菜单与 NVL 全文阅读界面。</p></div>
+        <div><strong>ZH · EN · JA</strong><p>切换界面与剧情语言，每种语言独立存档。</p></div>
+      </div>
+    </section>
+    <section class="classic-topics section-space" id="features" aria-labelledby="features-title">
+      <div class="page-width">
+        <div class="section-heading"><div><p class="section-label">翻新细节 / 02</p><h2 id="features-title">从标题画面，到下一次读档。</h2></div></div>
+        <div class="topic-nav" role="group" aria-label="特色演示" hidden>
+          <button type="button" aria-controls="feature-0" aria-pressed="true"><small>01</small><span>月夜与月蚀</span></button>
+          <button type="button" aria-controls="feature-1" aria-pressed="false"><small>02</small><span>全文阅读</span></button>
+          <button type="button" aria-controls="feature-2" aria-pressed="false"><small>03</small><span>三语对齐</span></button>
+          <button type="button" aria-controls="feature-3" aria-pressed="false"><small>04</small><span>物语图谱</span></button>
+          <button type="button" aria-controls="feature-4" aria-pressed="false"><small>05</small><span>按键与回退</span></button>
+          <button type="button" aria-controls="feature-5" aria-pressed="false"><small>06</small><span>绘画鉴赏</span></button>
+          <button type="button" aria-controls="feature-6" aria-pressed="false"><small>07</small><span>声音与存档</span></button>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card" data-topic="eclipse" id="feature-0">
+            <figure><img width="960" height="540" src="assets/eclipse.webp" alt="月蚀标题原画 · 静态预览" loading="lazy"><figcaption>月蚀标题原画 · 静态预览</figcaption></figure>
+            <div class="feature-copy"><small>01 / TITLE / AVPLAYER</small>
+              <h3>通关之后，月色也会变。</h3><p>普通标题与「月蚀」各有一段循环背景。满足原有解锁条件后，熟悉的月夜会换成另一副模样。</p><p>Vita 版由 AvPlayer 解码，交给 GXM 显示。关闭界面动画，或视频无法播放时，标题仍能以静态或轻量背景呈现。</p>
+              <a class="text-link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/vita-title-video.md"><span>移植资料</span> ↗</a>
+            </div>
+          </article>
+          <article class="feature-card" data-topic="reading" id="feature-1">
+            <figure><img width="960" height="544" src="assets/reading.webp" alt="剧情阅读 · 实机记录" loading="lazy"><figcaption>剧情阅读 · 实机记录</figcaption></figure>
+            <div class="feature-copy"><small>02 / NVL / 960 × 544</small>
+              <h3>长段落，按掌机的一屏来读。</h3><p>保留整页铺字的 NVL 演出。换行和分页先按全文、字体与字号算好，再逐字显示，后面的字出现时，前面的行不必重新挪位。</p><p>确认键先显示完这一屏，再翻到下一屏；自动阅读也按当前屏幕等待。排版还专门处理句末标点，减少孤零零落在下一行的句号。</p>
+              <a class="text-link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/compatibility.md"><span>移植资料</span> ↗</a>
+            </div>
+          </article>
+          <article class="feature-card" data-topic="settings" id="feature-2">
+            <figure><img width="960" height="544" src="assets/settings.webp" alt="选项设置 · 实机记录" loading="lazy"><figcaption>选项设置 · 实机记录</figcaption></figure>
+            <div class="feature-copy"><small>03 / STORY / LOCALIZATION</small>
+              <h3>同一个选择，三种语言。</h3><p>以 Hawkwin v0.97 修正中文为基准，英文和日文替换正文与选项文字，沿用同一套分支条件和跳转目标。</p><p>整理覆盖 488 个正文标签、144 组选项，共 326 个选择。到「选项设置 → 操作」切换界面与剧情语言，三种语言分别保存进度。</p>
+              <a class="text-link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/story-localization.md"><span>移植资料</span> ↗</a>
+            </div>
+          </article>
+          <article class="feature-card" data-topic="story-chart" id="feature-3">
+            <figure><img width="960" height="544" src="assets/story-chart.webp" alt="物语图谱 · 实机记录" loading="lazy"><figcaption>物语图谱 · 实机记录</figcaption></figure>
+            <div class="feature-copy"><small>04 / ROUTES / FLOWCHART</small>
+              <h3>走过的分支，连成一张图。</h3><p>五条主线里，哪一次选择让故事转了方向？打开物语图谱，沿着连线回看分支，查看已解锁节点的详情和结局标记。</p><p>掌机版用 54 个节点、56 条有向连线还原路线关系，保留原有解锁规则。节点详情和人物名也纳入了三语界面。</p>
+              <a class="text-link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/compatibility.md"><span>移植资料</span> ↗</a>
+            </div>
+          </article>
+          <article class="feature-card" data-topic="story-menu" id="feature-4">
+            <figure><img width="960" height="544" src="assets/story-menu.webp" alt="物语选单 · 实机记录" loading="lazy"><figcaption>物语选单 · 实机记录</figcaption></figure>
+            <div class="feature-copy"><small>05 / INPUT / HISTORY</small>
+              <h3>按一下翻页，向右滑回看。</h3><p>阅读时可以直接用实体键推进，也能在触屏上向右滑动，退回前一段文字。想连续回看几句，打开文本履历即可。</p><p>圆圈与叉键的确认、取消可以互换。右滑回退只在阅读状态生效，浏览菜单时不会误退剧情。</p>
+              <a class="text-link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/compatibility.md"><span>移植资料</span> ↗</a>
+            </div>
+          </article>
+          <article class="feature-card" data-topic="cg-gallery" id="feature-5">
+            <figure><img width="960" height="544" src="assets/cg-gallery.webp" alt="绘画鉴赏 · 实机记录" loading="lazy"><figcaption>绘画鉴赏 · 实机记录</figcaption></figure>
+            <div class="feature-copy"><small>06 / GALLERY / VARIANTS</small>
+              <h3>同一幕，也有细微的不同。</h3><p>绘画鉴赏按六个分区整理，也可切到总览。不同表情或构图归在同一场景下，打开后就能切换差分。</p><p>150 组场景，合计 186 幅画面。保留原有分类、排序与差分关系，不必在一长串缩略图中寻找相近的两张。</p>
+              <a class="text-link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/compatibility.md"><span>移植资料</span> ↗</a>
+            </div>
+          </article>
+          <article class="feature-card" data-topic="music-room" id="feature-6">
+            <figure><img width="960" height="544" src="assets/music-room.webp" alt="音乐鉴赏 · 实机记录" loading="lazy"><figcaption>音乐鉴赏 · 实机记录</figcaption></figure>
+            <div class="feature-copy"><small>07 / SOUND / RESUME</small>
+              <h3>读档时，让夜色接着流动。</h3><p>原生存档会记下循环音乐与环境声的播放位置。读档或回退时，已经响过的一次性音效不会随着记录再响一遍。</p><p>音乐鉴赏为 10 首曲目配有三语标题和说明。缺少播放位置的旧原生存档，则从曲首重新播放。</p>
+              <a class="text-link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/compatibility.md"><span>移植资料</span> ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="feature-controls" hidden><button class="previous" type="button">← <span>上一项</span></button><span aria-live="polite">01 / 07</span><button type="button" class="following"><span>下一项</span> →</button></div>
+      </div>
+    </section>
+    <section class="section-space classic-captures page-width" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading"><div><p class="section-label">实机画面 / 03</p><h2 id="gallery-title">掌中的十个瞬间。</h2></div><p>以下为此前版本的实机记录。点击放大，使用方向键翻阅。</p></div>
+      <div class="plates">
       <a data-photo href="assets/startup.webp"><img src="assets/startup.webp" width="1426" height="813" alt="" loading="lazy"><span><em>01</em><b>开场</b><i aria-hidden="true">↗</i></span></a>
       <a data-photo href="assets/title-menu.webp"><img src="assets/title-menu.webp" width="960" height="544" alt="" loading="lazy"><span><em>02</em><b>标题菜单</b><i aria-hidden="true">↗</i></span></a>
       <a data-photo href="assets/reading.webp"><img src="assets/reading.webp" width="960" height="544" alt="" loading="lazy"><span><em>03</em><b>剧情阅读</b><i aria-hidden="true">↗</i></span></a>
@@ -74,27 +178,26 @@
       <a data-photo href="assets/home.webp"><img src="assets/home.webp" width="960" height="544" alt="" loading="lazy"><span><em>09</em><b>主界面气泡</b><i aria-hidden="true">↗</i></span></a>
       <a data-photo href="assets/livearea.webp"><img src="assets/livearea.webp" width="960" height="544" alt="" loading="lazy"><span><em>10</em><b>LiveArea 启动页</b><i aria-hidden="true">↗</i></span></a>
     </div>
-  </section>
-  <section id="install" class="install" aria-labelledby="install-title">
-    <div class="wrap steps">
-      <div><p class="kicker">INSTALLATION</p><h2 id="install-title">在 Vita 上开始阅读</h2>
+
+    </section>
+    <section id="install" class="classic-install section-space" aria-labelledby="install-title">
+    <div class="page-width instructions">
+      <div><p class="section-label">安装与资源 / 04</p><h2 id="install-title">在 Vita 上开始阅读</h2>
         <p class="note">程序与游戏数据分开安装。请使用自己持有的原版素材。</p>
         <a class="link" href="https://github.com/ATSPwang618/oldtsik-vita">查看项目仓库 ↗</a>
       </div>
       <ol>
         <li><h3>获取并安装 VPK</h3><p>登录 GitHub，打开一次成功的 Vita 构建，下载并解压 tsukihime-classic-vita-engine，安装其中的 blueglass-native.vpk。</p><a class="link" href="https://github.com/ATSPwang618/oldtsik-vita/actions/workflows/vita-build.yml">GitHub Actions ↗</a></li>
         <li><h3>制作三语数据包</h3><p>自备并解压 BlueGlassHD 2.2.1 Windows 版和未打补丁的 ONS《月姬》v1.4。下载完整项目仓库，按文档生成 PAK。</p><a class="link" href="https://github.com/ATSPwang618/oldtsik-vita/blob/main/docs/user-data-and-release.md">阅读数据准备指南 ↗</a></li>
-        <li><h3>复制 PAK 并启动</h3><p>将 PAK 复制到下方路径，不要解压。更新时保留同目录的 saves/，从主屏幕打开 Tsukihime-2000。</p><code>ux0:data/Tsukihime-classic/Tsukihime-classic.pak</code></li>
+        <li><h3>复制 PAK 并启动</h3><p>将 PAK 复制到下方路径，不要解压。更新时保留同目录的 saves/，从主屏幕打开 Tsukihime-2000。</p><code>ux0:data/Tsukihime-classic/Tsukihime-classic.pak</code><button type="button" class="copy-path">复制路径</button><span role="status" class="copy-result"></span></li>
       </ol>
     </div>
   </section>
-</main>
-<footer class="wrap"><div><p>阡陌维护的非官方移植，非 TYPE-MOON 官方发行版。原作及美术版权归各自权利人所有。</p><p>上游项目 : <a href="https://github.com/En-nagakiro/BlueGlassHD">BlueGlassHD</a> · En-nagakiro &amp; Blue Glass Engine Contributors</p></div><a href="../#works">返回作品书架 ↗</a></footer>
-<dialog aria-label="查看大图">
+  </main>
+  <footer class="classic-foot page-width"><div><p>阡陌维护的非官方移植，非 TYPE-MOON 官方发行版。原作及美术版权归各自权利人所有。</p><p>上游项目 : <a href="https://github.com/En-nagakiro/BlueGlassHD">BlueGlassHD</a> · En-nagakiro &amp; Blue Glass Engine Contributors</p></div><a href="../#works">返回作品书架 ↗</a></footer>
+<dialog class="classic-box" aria-label="查看大图">
   <button type="button" class="close" aria-label="关闭大图">×</button>
   <figure><img alt=""><figcaption class="picker"><button class="prev" type="button" aria-label="上一张">←</button><span class="caption" aria-live="polite"></span><button class="next" type="button" aria-label="下一张">→</button></figcaption></figure>
 </dialog>
-<span id="music-status" class="visually-hidden" role="status"></span>
-<audio id="bgm" src="assets/08.mp3" loop preload="none"></audio>
 </body>
 </html>
