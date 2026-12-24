@@ -14,7 +14,7 @@
   let width, height, frame = 0, previous = 0, elapsed = 0;
   let cursorX = -1000, cursorY = -1000, cursorPower = 0;
   let density = 1, slowFrames = 0;
-  const stars = [], comets = [], sparks = [];
+  const stars = [], comets = [];
 
   // Bake the halo and the fine rays once; no live shadow filters per particle.
   function makeSprite(color, rays) {
@@ -58,21 +58,21 @@
     canvas.width = Math.round(width*ratio);
     canvas.height = Math.round(height*ratio);
     context.setTransform(ratio,0,0,ratio,0,0);
-    const amount = portrait.matches ? 280 : 680;
+    const amount = portrait.matches ? 48 : 120;
     while (stars.length < amount) {
       const i = stars.length;
       // Three depth planes: distant dust, rising blue sparks and near stars.
-      const z = i%13 === 0 ? 2 : i%3 === 0 ? 1 : 0;
+      const z = i%19 === 0 ? 2 : i%3 === 0 ? 1 : 0;
       stars.push({x:random(),y:random(),z,phase:random()*tau,
         color:i%11===0 ? 3 : i%5===0 ? 2 : i%2,
-        speed:(.65+random()*.8)*[12,32,57][z],
-        diameter:[3+random()*5,8+random()*9,16+random()*20][z]});
+        speed:(.65+random()*.8)*[7,16,28][z],
+        diameter:[3+random()*4,6+random()*5,11+random()*10][z]});
     }
     stars.length = amount;
     comets.length = 0;
-    const count = portrait.matches ? 3 : 5;
+    const count = 1;
     for (let i=0;i<count;i++) {
-      comets.push({age:-i*.74,life:1.2+random()*.8,x:.35+random()*.8,y:random()*.77,angle:.32+random()*.38});
+      comets.push({age:-2,life:1.2+random()*.8,x:.35+random()*.8,y:random()*.77,angle:.32+random()*.38});
     }
     if (!paused && !document.hidden) paint(0);
   }
@@ -83,7 +83,7 @@
     context.globalAlpha = alpha;
     context.lineWidth = 1.35;
     context.beginPath();context.moveTo(x,y);context.lineTo(x+dx,y+dy);context.stroke();
-    stamp(flares[col],x,y,26,alpha);
+    stamp(flares[col],x,y,17,alpha);
   }
   function paint(dt) {
     elapsed += dt;
@@ -92,13 +92,13 @@
     const scale = portrait.matches ? .76 : 1;
     context.clearRect(0,0,width,height);
     context.globalCompositeOperation = 'lighter';
-    const wind = 13 + Math.sin(time*.65)*18;
+    const wind = 5 + Math.sin(time*.45)*8;
     cursorPower *= Math.exp(-dt*1.9);
     for (let i=0;i<Math.floor(stars.length*density);i++) {
       const s = stars[i];
-      const pulse = .5+.5*Math.sin(time*(1.3+s.z*.65)+s.phase);
+      const pulse = .5+.5*Math.sin(time*(.85+s.z*.36)+s.phase);
       s.y -= s.speed*dt/height;
-      s.x += (wind + Math.sin(time*.85+s.phase)*18)*(s.z+1)*.46*dt/width;
+      s.x += (wind + Math.sin(time*.65+s.phase)*9)*(s.z+1)*.46*dt/width;
       if (s.y < -.04) { s.y = 1.04; s.x=random(); }
       if (s.x > 1.04) s.x=-.04;
       if (s.x < -.04) s.x=1.04;
@@ -106,33 +106,19 @@
       const dx=x-cursorX, dy=y-cursorY;
       const field=cursorPower*Math.max(0,1-(dx*dx+dy*dy)/42000);
       x+=dy*field*.45;y-=dx*field*.45;
-      const d=s.diameter*scale*(.78+.48*pulse+.7*field);
+      const d=s.diameter*scale*(.78+.48*pulse+.25*field);
       const color=warm && i%3 ? 3 : s.color;
-      const alpha=.27+.58*pulse+.35*field;
-      if (s.z===2 && i%2===0) {
-        context.globalAlpha=alpha*.5;
-        context.strokeStyle=colors[color];context.lineWidth=.85;
-        context.beginPath();context.moveTo(x,y);context.lineTo(x-5,y+d*.79);context.stroke();
-      }
+      const alpha=.28+.48*pulse+.12*field;
       stamp(s.z===2 ? flares[color] : halos[color],x,y,d,alpha);
     }
     for (const c of comets) {
       c.age+=dt;
-      if (c.age>c.life) {
-        c.age=-(.35+random()*1.7);c.x=.3+random()*.86;c.y=random()*.72;
-      }
+      if (c.age>c.life) { c.age=-(6+random()*6); c.x=.3+random()*.86; c.y=random()*.72; }
       if (c.age<0) continue;
       const k=c.age/c.life, travel=(.4+.15*k)*width*k;
       const x=c.x*width-travel, y=c.y*height+travel*c.angle;
-      const tail=Math.min(width*.25,240)*Math.sin(k*Math.PI);
-      if (tail>1) streak(x,y,tail,-tail*c.angle,.86*Math.sin(k*Math.PI),warm?3:0);
-    }
-    for (let i=sparks.length-1;i>=0;i--) {
-      const p=sparks[i];p.age+=dt;
-      if(p.age>=p.life){sparks.splice(i,1);continue;}
-      p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=43*dt;
-      const fade=1-p.age/p.life;
-      stamp(p.tile,p.x,p.y,p.size*fade,fade);
+      const tail=Math.min(width*.17,135)*Math.sin(k*Math.PI);
+      if(tail>1) streak(x,y,tail,-tail*c.angle,.63*Math.sin(k*Math.PI),warm?3:0);
     }
     context.globalAlpha=1;
     context.globalCompositeOperation='source-over';
@@ -156,7 +142,6 @@
   function sync() {
     cancelAnimationFrame(frame);frame=0;previous=0;
     if (paused || document.hidden) {
-      sparks.length=0;
       context?.clearRect(0,0,width,height);
     } else run();
   }
@@ -170,24 +155,12 @@
   new IntersectionObserver(([entry])=>{
     canvas.classList.toggle('reading',!entry.isIntersecting);
   },{ threshold:0 }).observe(sky);
-  function burst(x,y) {
-    if(paused || document.hidden || !context)return;
-    const amount=portrait.matches ? 16 : 30;
-    while(sparks.length>90-amount)sparks.shift();
-    for(let i=0;i<amount;i++) {
-      const a=random()*tau,v=45+random()*170;
-      sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-26,life:.5+random()*.68,
-        tile:(i%4?halos:flares)[i%3],age:0,size:8+random()*17});
-    }
-  }
   document.addEventListener('pointermove',event=>{
     if(paused || !finePointer.matches)return;
     cursorX=event.clientX;cursorY=event.clientY;cursorPower=1;
   },{passive:true});
   document.addEventListener('click',event=>{
     if(event.target.closest('.motion-toggle,dialog'))return;
-    if(event.detail)burst(event.clientX,event.clientY);
-    if(event.target.closest('.scene-button'))burst(width*.73,height*.38);
   });
   control.addEventListener('click',()=>{paused=!paused;apply();});
   preference.addEventListener('change',()=>{paused=preference.matches;apply();});
